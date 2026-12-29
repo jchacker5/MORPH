@@ -1,0 +1,82 @@
+{
+  "experiment": "E2_30M_Prototype_Revenge",
+  "params": 28602561,
+  "steps": 512,
+  "input_bytes": 524288,
+  "train_seconds": 406.5,
+  "training_peak_mlx_gb": 2.899,
+  "morph_v1_30M_reference": {
+    "params": 30321217,
+    "input_bytes": 524288,
+    "plays_bpb": 3.868,
+    "fixed1_bpb": 3.641,
+    "bigram_bpb": 3.625,
+    "trigram_bpb": 2.908,
+    "mean_depth": 4.0
+  },
+  "matched_524k_bytes_bpb": {
+    "T=1": 2.7402,
+    "T=2": 2.722,
+    "T=4": 2.7416
+  },
+  "fp32_plays_fixed_bpb": {
+    "T=1": 2.6896,
+    "T=2": 2.6764,
+    "T=3": 2.6827,
+    "T=4": 2.696
+  },
+  "fp32_plays_adaptive_state_delta": {
+    "bpb": 2.6827,
+    "mean_depth": 3.0,
+    "std_depth": 0.021,
+    "histogram": [
+      0,
+      0,
+      2322,
+      1
+    ]
+  },
+  "q4_mixed_mlx": {
+    "plays_bpb_T4": 2.6976,
+    "plays_adaptive_state_delta": {
+      "bpb": 2.6844,
+      "mean_depth": 3.0,
+      "std_depth": 0.0,
+      "histogram": [
+        0,
+        0,
+        2323,
+        0
+      ]
+    },
+    "firstlight_drift": {
+      "fp_bytes": 114410244,
+      "q_bytes": 20251396,
+      "compression_ratio": 5.65,
+      "final_state_rel_drift": 0.0678,
+      "per_loop": {
+        "loop_1": {
+          "top1_agreement": 0.9385,
+          "kl_fp_to_q": 0.008028
+        },
+        "loop_2": {
+          "top1_agreement": 0.9473,
+          "kl_fp_to_q": 0.004813
+        },
+        "loop_3": {
+          "top1_agreement": 0.959,
+          "kl_fp_to_q": 0.00368
+        },
+        "loop_4": {
+          "top1_agreement": 0.957,
+          "kl_fp_to_q": 0.003186
+        }
+      }
+    }
+  },
+  "batch1_W64_T4_ms": {
+    "fp32": 56.939,
+    "q4_mixed": 30.678
+  },
+  "q4_generated_sample": "KING HENRY:\nLeave well and come ward, I was my was to deals,\nThy have some it honour the wast then that hat would faath,\nAnd to dear"
+}

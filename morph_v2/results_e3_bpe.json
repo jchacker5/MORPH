@@ -1,0 +1,95 @@
+{
+  "experiment": "E3_ByteLevel_BPE_LM",
+  "vocab_size": 1024,
+  "bytes_per_token": 2.371,
+  "test_windows": 1035,
+  "arm_flat_t1": {
+    "params": 2628625,
+    "steps": 1000,
+    "train_seconds": 77.94,
+    "utf8_bpb": 2.6166,
+    "token_ppl": 58.41
+  },
+  "arm_morph_v2_mixed_k": {
+    "params": 2658333,
+    "steps": 1000,
+    "train_seconds": 130.87,
+    "fixed": {
+      "T=1": {
+        "utf8_bpb": 2.6014,
+        "token_ppl": 57.05
+      },
+      "T=2": {
+        "utf8_bpb": 2.5799,
+        "token_ppl": 55.17
+      },
+      "T=3": {
+        "utf8_bpb": 2.5694,
+        "token_ppl": 54.28
+      },
+      "T=4": {
+        "utf8_bpb": 2.5706,
+        "token_ppl": 54.39
+      }
+    },
+    "adaptive_state_delta": {
+      "utf8_bpb": 2.5694,
+      "token_ppl": 54.28,
+      "mean_depth": 2.973,
+      "std_depth": 0.162,
+      "histogram": [
+        0,
+        28,
+        1007,
+        0
+      ]
+    }
+  },
+  "q4_mixed_mlx": {
+    "T=4": {
+      "utf8_bpb": 2.5764,
+      "token_ppl": 54.88
+    },
+    "adaptive_state_delta": {
+      "utf8_bpb": 2.5799,
+      "token_ppl": 55.18,
+      "mean_depth": 2.001,
+      "std_depth": 0.031,
+      "histogram": [
+        0,
+        1034,
+        1,
+        0
+      ]
+    },
+    "firstlight_drift": {
+      "fp_bytes": 10633332,
+      "q_bytes": 2113652,
+      "compression_ratio": 5.03,
+      "final_state_rel_drift": 0.09075,
+      "per_loop": {
+        "loop_1": {
+          "top1_agreement": 0.833,
+          "kl_fp_to_q": 0.030775
+        },
+        "loop_2": {
+          "top1_agreement": 0.8594,
+          "kl_fp_to_q": 0.023689
+        },
+        "loop_3": {
+          "top1_agreement": 0.8564,
+          "kl_fp_to_q": 0.02269
+        },
+        "loop_4": {
+          "top1_agreement": 0.8809,
+          "kl_fp_to_q": 0.021401
+        }
+      }
+    }
+  },
+  "batch1_W64_T4_ms": {
+    "fp32": 2.781,
+    "q4_mixed": 4.093
+  },
+  "q4_generated_sample": "KING HENRY:\nSo putts for justice-swears whenou find Richmond.\n\nQUEEN MARGARET:\nThou put on the cause "
+}
