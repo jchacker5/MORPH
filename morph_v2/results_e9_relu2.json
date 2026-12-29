@@ -1,0 +1,64 @@
+{
+  "experiment": "E9_ReLU2_vs_SiTU_GLU",
+  "params": 2658333,
+  "train_seconds": 91.47,
+  "baseline_situ_glu": {
+    "params": 2658333,
+    "fp32_best_bpb": 2.5694,
+    "q4_bpb": 2.5764
+  },
+  "relu2_fixed": {
+    "T=1": {
+      "utf8_bpb": 2.6226,
+      "token_ppl": 58.96
+    },
+    "T=2": {
+      "utf8_bpb": 2.6065,
+      "token_ppl": 57.5
+    },
+    "T=3": {
+      "utf8_bpb": 2.5981,
+      "token_ppl": 56.76
+    },
+    "T=4": {
+      "utf8_bpb": 2.5926,
+      "token_ppl": 56.27
+    }
+  },
+  "relu2_q4_T3": {
+    "utf8_bpb": 2.595,
+    "token_ppl": 56.49
+  },
+  "relu2_q4_T4": {
+    "utf8_bpb": 2.5894,
+    "token_ppl": 55.99
+  },
+  "relu2_q4_best_bpb": 2.5894,
+  "delta_q4_bpb": 0.013,
+  "verdict": "DISCARD",
+  "firstlight_drift": {
+    "fp_bytes": 10633332,
+    "q_bytes": 2113652,
+    "compression_ratio": 5.03,
+    "final_state_rel_drift": 0.06677,
+    "per_loop": {
+      "loop_1": {
+        "top1_agreement": 0.9199,
+        "kl_fp_to_q": 0.009942
+      },
+      "loop_2": {
+        "top1_agreement": 0.9297,
+        "kl_fp_to_q": 0.008945
+      },
+      "loop_3": {
+        "top1_agreement": 0.9307,
+        "kl_fp_to_q": 0.00885
+      },
+      "loop_4": {
+        "top1_agreement": 0.9238,
+        "kl_fp_to_q": 0.009305
+      }
+    }
+  },
+  "batch1_q4_ms": 2.54
+}
