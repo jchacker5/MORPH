@@ -27,6 +27,7 @@ MORPH v2 resolves every failure mode identified in the original MORPH v1 report 
 | **E8: Real 9×9 Sudoku (`6.7e21` space)** | Exact Board | 19.53% (iso-param flat `T=1`) | **97.66%** (`T=12` / self-verify `2.77` loops) | **97.66%** (self-verify `2.79` loops, `1.85 MB`) | `5.22×` · **+78.1 pp (5×)** vs flat · **99.9%** top-1 agree |
 | **E11: Byte-BPE + Smear + QK1.15 + DWQ** | UTF-8 BPB | 2.5764 (E3 Q4) / 2.5694 (E3 FP32) | **2.5591** (`53.42` PPL, `T=3`) | **2.5623** (post-DWQ, `2.62 ms`) | `5.03×` · **4-bit Q4 beats old FP32** (`-0.0141` Q4 Δ) |
 | **E13: LoopMTP + LoopOPD + DeepBias** | UTF-8 BPB | 2.5623 (E11 Q4) / 2.5591 (E11 FP32) | **2.5289** (`50.97` PPL, `T=3`) | **2.5234** (`50.54` PPL, `T=3` post-DWQ) | `5.03×` · **0 extra inf params · `-0.0389` Q4 Δ · `T=1` Q4 (`2.5524`) beats old `T=3`!** |
+| **E14: LoopAWQ (`0.42s` PTQ) + DWQ** | Q4 Drift / BPB | `0.02186` KL / `2.5330` BPB (RTN) | `2.5321` (shared master) | **`2.5301`** (`5.03×`) / **`2.5297`** (`5.54×` agg) | **Exact FP32 invariance (`2.3e-5`) · `-10.5%` to `-15.5%` KL drift vs RTN** |
 
 ## Reproduce Locally on Apple Silicon (MLX)
 

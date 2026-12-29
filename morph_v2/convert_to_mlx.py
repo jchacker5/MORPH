@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 from morph_v2.arch import MorphV2, MorphV2Config  # noqa: E402
 from morph_v2.quant import (  # noqa: E402
     benchmark_batch1_latency,
+    clone_and_quantize_loop_awq,
     clone_and_quantize_mixed_4bit,
     firstlight_loop_drift,
     model_memory_bytes,
@@ -31,6 +32,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt-dir", type=str, required=True, help="Directory with model.safetensors & config.json")
     ap.add_argument("--out-dir", type=str, required=True, help="Output directory for 4-bit MLX weights")
+    ap.add_argument("--loop-awq", action="store_true", help="Run E14 LoopAWQ trajectory calibration before 4-bit quantization")
     args = ap.parse_args()
 
     ckpt_dir = Path(args.ckpt_dir)
@@ -56,8 +58,12 @@ def main():
     model.update(tree_unflatten(list(weights.items())))
     mx.eval(model.parameters())
 
-    qmodel = clone_and_quantize_mixed_4bit(model, naive_all_4bit=False)
     sample = mx.random.randint(0, cfg.vocab_size, (2, 64))
+    awq_stats = None
+    if args.loop_awq:
+        qmodel, awq_stats = clone_and_quantize_loop_awq(model, [sample], n_loops=cfg.max_loops)
+    else:
+        qmodel = clone_and_quantize_mixed_4bit(model, naive_all_4bit=False)
     drift = firstlight_loop_drift(model, qmodel, sample, max_loops=cfg.max_loops)
     q_ms = benchmark_batch1_latency(qmodel, sample, n_loops=cfg.max_loops)
 
@@ -70,6 +76,7 @@ def main():
         "q4_mixed_mb": round(model_memory_bytes(qmodel) / (1024**2), 2),
         "batch1_W64_ms": round(q_ms, 3),
         "firstlight_drift": drift,
+        "loop_awq": awq_stats,
     }
     (out_dir / "quant_audit.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))

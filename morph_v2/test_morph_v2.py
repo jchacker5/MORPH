@@ -20,7 +20,13 @@ sys.path.insert(0, str(ROOT))
 
 from morph_v2.arch import LoopMTPHead, MessageGate, MorphV2, MorphV2Config, fixed_prior_multi_step_loss, sample_deep_biased_k  # noqa: E402
 from morph_v2.optim import HybridNorMuonAdamW, WeightEMA, polar_express_orthogonalize, wsd_lr_mult  # noqa: E402
-from morph_v2.quant import clone_and_quantize_mixed_4bit, dwq_lite_polish, firstlight_loop_drift, morph_v2_quant_predicate  # noqa: E402
+from morph_v2.quant import (  # noqa: E402
+    clone_and_quantize_loop_awq,
+    clone_and_quantize_mixed_4bit,
+    dwq_lite_polish,
+    firstlight_loop_drift,
+    morph_v2_quant_predicate,
+)
 
 
 def test_message_gate_zero_init_identity_and_nonzero_grad():
@@ -79,7 +85,16 @@ def test_quant_predicate_and_loop_drift():
     assert drift["compression_ratio"] > 4.0
     dwq_stats = dwq_lite_polish(m, qm, [sample, sample], n_loops=4, prefix=0)
     assert dwq_stats["steps"] == 2
-    print(f"[PASS] test_quant_predicate_and_loop_drift (compression={drift['compression_ratio']}x, dwq_kl={dwq_stats['last_kl']})")
+    q_awq, awq_stats = clone_and_quantize_loop_awq(m, [sample], n_loops=4)
+    assert awq_stats["fp32_invariance_max_err"] < 1e-4, f"LoopAWQ FP32 invariance broken: {awq_stats}"
+    awq_drift = firstlight_loop_drift(m, q_awq, sample, max_loops=4)
+    assert awq_drift["compression_ratio"] > 4.0
+    q_awq128, _ = clone_and_quantize_loop_awq(m, [sample], n_loops=4, group_size=128)
+    assert q_awq128.core[0].ffn.gate_proj.group_size == 128
+    print(
+        f"[PASS] test_quant_predicate_and_loop_drift (compression={drift['compression_ratio']}x, "
+        f"dwq_kl={dwq_stats['last_kl']}, loopawq_inv_err={awq_stats['fp32_invariance_max_err']})"
+    )
 
 
 def test_colab_parity_and_converter_roundtrip():
