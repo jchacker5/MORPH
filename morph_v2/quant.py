@@ -18,12 +18,12 @@ from mlx.utils import tree_flatten, tree_unflatten
 import numpy as np
 
 
-def morph_v2_quant_predicate(path: str, module: nn.Module) -> bool | dict:
+def morph_v2_quant_predicate(path: str, module: nn.Module, group_size: int = 64) -> bool | dict:
     if not isinstance(module, (nn.Linear, nn.Embedding)):
         return False
     # MLX affine quantization requires input dim divisible by group_size
     in_dim = module.weight.shape[-1]
-    if in_dim < 64 or (in_dim % 64 != 0):
+    if in_dim < group_size or (in_dim % group_size != 0):
         return False
 
     never_q = (
@@ -42,9 +42,9 @@ def morph_v2_quant_predicate(path: str, module: nn.Module) -> bool | dict:
 
     eight_bit = ("embed_tokens", "lm_head", "state_head", "v_proj", "o_proj")
     if any(k in path for k in eight_bit):
-        return {"bits": 8, "group_size": 64, "mode": "affine"}
+        return {"bits": 8, "group_size": group_size, "mode": "affine"}
 
-    return {"bits": 4, "group_size": 64, "mode": "affine"}
+    return {"bits": 4, "group_size": group_size, "mode": "affine"}
 
 
 def clone_and_quantize_mixed_4bit(model: nn.Module, naive_all_4bit: bool = False) -> nn.Module:
@@ -216,6 +216,9 @@ def clone_and_quantize_loop_awq(
     in_att_norms[0..T-1] and in_ffn_norms[0..T-1] (exact FP32 invariance across every loop pass),
     optionally clips group outliers, and quantizes with morph_v2_quant_predicate.
     """
+    if group_size not in (32, 64, 128):
+        raise ValueError(f"Unsupported MLX affine group_size={group_size}; expected one of (32, 64, 128)")
+
     scaled = fp_model.__class__(fp_model.cfg)
     scaled.update(tree_unflatten([(k, mx.array(v)) for k, v in tree_flatten(fp_model.parameters())]))
     mx.eval(scaled.parameters())
@@ -402,14 +405,12 @@ def clone_and_quantize_loop_awq(
                     chosen_clips[f"{key}.{lname}"] = best_r
         mx.eval(scaled.parameters())
 
-    if aggressive_4bit_vo:
-        def agg_pred(path: str, module: nn.Module) -> bool | dict:
-            r = morph_v2_quant_predicate(path, module)
-            if isinstance(r, dict) and any(k in path for k in ("v_proj", "o_proj")):
-                return {"bits": 4, "group_size": group_size, "mode": "affine"}
-            return r
-        nn.quantize(scaled, class_predicate=agg_pred)
-    else:
-        nn.quantize(scaled, class_predicate=morph_v2_quant_predicate)
+    def final_pred(path: str, module: nn.Module) -> bool | dict:
+        r = morph_v2_quant_predicate(path, module, group_size=group_size)
+        if aggressive_4bit_vo and isinstance(r, dict) and any(k in path for k in ("v_proj", "o_proj")):
+            return {"bits": 4, "group_size": group_size, "mode": "affine"}
+        return r
+
+    nn.quantize(scaled, class_predicate=final_pred)
     mx.eval(scaled.parameters())
     return scaled, {"fp32_invariance_max_err": round(inv_err, 7), "chosen_alphas": chosen_alphas, "chosen_clips": chosen_clips}

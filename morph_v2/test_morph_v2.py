@@ -89,6 +89,8 @@ def test_quant_predicate_and_loop_drift():
     assert awq_stats["fp32_invariance_max_err"] < 1e-4, f"LoopAWQ FP32 invariance broken: {awq_stats}"
     awq_drift = firstlight_loop_drift(m, q_awq, sample, max_loops=4)
     assert awq_drift["compression_ratio"] > 4.0
+    q_awq128, _ = clone_and_quantize_loop_awq(m, [sample], n_loops=4, group_size=128)
+    assert q_awq128.core[0].ffn.gate_proj.group_size == 128
     print(
         f"[PASS] test_quant_predicate_and_loop_drift (compression={drift['compression_ratio']}x, "
         f"dwq_kl={dwq_stats['last_kl']}, loopawq_inv_err={awq_stats['fp32_invariance_max_err']})"
