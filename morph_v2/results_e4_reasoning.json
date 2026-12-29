@@ -1,0 +1,240 @@
+{
+  "experiment": "E4_Boolean_Reasoning_Extrapolation",
+  "params": 669211,
+  "steps": 1200,
+  "seed": 42,
+  "all_nope": true,
+  "train_seconds": 184.31,
+  "morph_v1_reference": {
+    "id_random_acc": 95.66,
+    "id_adaptive_acc": 85.53,
+    "ood_1024_fixed2_acc": 65.63,
+    "ood_1024_adaptive_acc": 56.25
+  },
+  "fp32_id_fixed": {
+    "T=1": {
+      "overall_acc": 99.83,
+      "per_length": {
+        "32": 99.74,
+        "64": 99.74,
+        "128": 100.0
+      }
+    },
+    "T=2": {
+      "overall_acc": 99.83,
+      "per_length": {
+        "32": 99.74,
+        "64": 99.74,
+        "128": 100.0
+      }
+    },
+    "T=3": {
+      "overall_acc": 99.83,
+      "per_length": {
+        "32": 99.74,
+        "64": 99.74,
+        "128": 100.0
+      }
+    },
+    "T=4": {
+      "overall_acc": 99.83,
+      "per_length": {
+        "32": 99.74,
+        "64": 99.74,
+        "128": 100.0
+      }
+    }
+  },
+  "fp32_ood_fixed": {
+    "T=2": {
+      "overall_acc": 99.22,
+      "per_length": {
+        "256": 99.22,
+        "512": 99.22,
+        "1024": 99.22
+      }
+    },
+    "T=4": {
+      "overall_acc": 99.22,
+      "per_length": {
+        "256": 99.22,
+        "512": 99.22,
+        "1024": 99.22
+      }
+    },
+    "T=6": {
+      "overall_acc": 99.22,
+      "per_length": {
+        "256": 99.22,
+        "512": 99.22,
+        "1024": 99.22
+      }
+    }
+  },
+  "fp32_id_adaptive": {
+    "overall_acc": 99.83,
+    "mean_depth": 1.086,
+    "std_depth": 0.5,
+    "histogram": [
+      1119,
+      0,
+      0,
+      33
+    ],
+    "mean_depth_by_op_count": {
+      "1": 1.0,
+      "2": 1.103,
+      "3": 1.155
+    },
+    "per_length": {
+      "32": {
+        "acc": 99.74,
+        "mean_depth": 1.07
+      },
+      "64": {
+        "acc": 99.74,
+        "mean_depth": 1.117
+      },
+      "128": {
+        "acc": 100.0,
+        "mean_depth": 1.07
+      }
+    }
+  },
+  "fp32_ood_adaptive": {
+    "overall_acc": 99.22,
+    "mean_depth": 1.078,
+    "std_depth": 0.478,
+    "histogram": [
+      748,
+      0,
+      0,
+      20
+    ],
+    "mean_depth_by_op_count": {
+      "1": 1.0,
+      "2": 1.06,
+      "3": 1.179
+    },
+    "per_length": {
+      "256": {
+        "acc": 99.22,
+        "mean_depth": 1.105
+      },
+      "512": {
+        "acc": 99.22,
+        "mean_depth": 1.07
+      },
+      "1024": {
+        "acc": 99.22,
+        "mean_depth": 1.059
+      }
+    }
+  },
+  "q4_mixed_id_T4": {
+    "overall_acc": 99.83,
+    "per_length": {
+      "32": 99.74,
+      "64": 99.74,
+      "128": 100.0
+    }
+  },
+  "q4_mixed_ood_T4": {
+    "overall_acc": 99.22,
+    "per_length": {
+      "256": 99.22,
+      "512": 99.22,
+      "1024": 99.22
+    }
+  },
+  "q4_mixed_id_adaptive": {
+    "overall_acc": 99.83,
+    "mean_depth": 1.086,
+    "std_depth": 0.5,
+    "histogram": [
+      1119,
+      0,
+      0,
+      33
+    ],
+    "mean_depth_by_op_count": {
+      "1": 1.0,
+      "2": 1.103,
+      "3": 1.155
+    },
+    "per_length": {
+      "32": {
+        "acc": 99.74,
+        "mean_depth": 1.07
+      },
+      "64": {
+        "acc": 99.74,
+        "mean_depth": 1.117
+      },
+      "128": {
+        "acc": 100.0,
+        "mean_depth": 1.07
+      }
+    }
+  },
+  "q4_naive_ood_T4": {
+    "overall_acc": 99.22,
+    "per_length": {
+      "256": 99.22,
+      "512": 99.22,
+      "1024": 99.22
+    }
+  },
+  "firstlight_mixed_4bit": {
+    "fp_bytes": 2676844,
+    "q_bytes": 524652,
+    "compression_ratio": 5.1,
+    "final_state_rel_drift": 0.37762,
+    "per_loop": {
+      "loop_1": {
+        "top1_agreement": 1.0,
+        "kl_fp_to_q": 0.000163
+      },
+      "loop_2": {
+        "top1_agreement": 1.0,
+        "kl_fp_to_q": 6e-05
+      },
+      "loop_3": {
+        "top1_agreement": 1.0,
+        "kl_fp_to_q": 1.4e-05
+      },
+      "loop_4": {
+        "top1_agreement": 1.0,
+        "kl_fp_to_q": 0.000136
+      }
+    }
+  },
+  "firstlight_naive_4bit": {
+    "fp_bytes": 2676844,
+    "q_bytes": 443404,
+    "compression_ratio": 6.04,
+    "final_state_rel_drift": 0.4289,
+    "per_loop": {
+      "loop_1": {
+        "top1_agreement": 1.0,
+        "kl_fp_to_q": 0.000876
+      },
+      "loop_2": {
+        "top1_agreement": 1.0,
+        "kl_fp_to_q": 0.000436
+      },
+      "loop_3": {
+        "top1_agreement": 1.0,
+        "kl_fp_to_q": 0.000483
+      },
+      "loop_4": {
+        "top1_agreement": 1.0,
+        "kl_fp_to_q": 0.000196
+      }
+    }
+  },
+  "batch1_L128_T4_ms": {
+    "fp32": 17.2,
+    "q4_mixed": 17.577
+  }
+}

@@ -1,0 +1,10 @@
+exp_id	branch	hypothesis	metric_name	baseline	result_fp32	result_q4_mlx	status	notes
+E1	morph-v2/foundation-e1-e7	Middle-Cycle + Peri-LN + MessageGate + NorMuon + Stage-2 KL halt (707K Byte-LM)	plays_bpb	2.7890	2.6090	2.6163	KEEP	Monotonic T=1..4; zero halting collapse (mean T=2.11); KL falls across loops
+E2	morph-v2/foundation-e1-e7	30M Prototype Revenge (28.6M unique / 76M eff @ exact 524,288 bytes)	plays_bpb	3.8680	2.6764	2.6844	KEEP	-1.19 BPB vs v1 30.3M; 5.65x Q4 compression; 1.86x faster B=1 on M4
+E3	morph-v2/foundation-e1-e7	Byte-Level BPE (V=1024, 2.66M) + Zero-LM-Head State-Delta halting	utf8_bpb	2.6166	2.5694	2.5764	KEEP	Beats iso-param flat even at T=1; -7.1% PPL at T=3; 5.03x Q4 compression
+E4	morph-v2/foundation-e1-e7	All-NoPE + SSMax + QK-RMSNorm + Mixed-K Boolean extrapolation (32..128 -> 1024)	ood_1024_acc	56.25	99.22	99.22	KEEP	+42.97 pp vs v1 adaptive; 99.83% ID; 100.0% Q4 top-1 agreement across T=1..4
+E5.1	morph-v2/foundation-e1-e7	Bidirectional MorphV2 on board-disjoint 4x4 Sudoku (random masks 7-10 blanks)	valid_board_acc	73.63	76.95	72.85	KEEP	+3.32 pp over flat; revealed ambiguous masks limit exact solve
+E5.2	morph-v2/foundation-e1-e7	Non-solvable S5 group (120 states, L=16..32, final-token-only supervision)	final_acc	0.83	1.04	0.78	DISCARD	Barren plateau without prefix supervision / curriculum
+E6.1	morph-v2/foundation-e1-e7	Prefix-supervised S5 group (120 states, L=16..32, 1600 steps)	all_pos_acc_L16	40.26	39.21	27.27	DISCARD	Caught state_head Q4 predicate bug (fixed in quant.py); looped trailed flat at 1600 steps
+E6.2	morph-v2/foundation-e1-e7	Unique-solution board-disjoint 4x4 Sudoku + TRM iterative answer feedback	exact_board_acc	87.30	100.00	100.00	KEEP	512/512 unseen puzzles exact in 4-bit MLX; FirstLight KL shrinks 55x across loops
+E7	morph-v2/foundation-e1-e7	Unseen 6x6 Sudoku (28.2M space, 2.4M params) + TRM iterative answer feedback	exact_board_acc	26.17	89.84	89.84	KEEP	+63.67 pp over iso-param flat; holds 88.48% at T=12 (2x depth); 3.99 ms in Q4 MLX
