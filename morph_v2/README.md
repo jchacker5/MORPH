@@ -25,6 +25,7 @@ MORPH v2 resolves every failure mode identified in the original MORPH v1 report 
 | **E6.2: Unique 4×4 Sudoku (TRM Loop)** | Exact Board | 87.30% (iso-param flat `T=1`) | **100.00%** (`T=4,6,8`, 512/512 unseen!) | **100.00%** (`T=6`, `534 KB`) | `5.03×` · KL shrinks **55×** (`5e-4 → 9e-6`) |
 | **E7: Unseen 6×6 Sudoku (28.2M space)** | Exact Board | 26.17% (iso-param flat `T=1`) | **89.84%** (`T=4`) / **88.48%** (`T=12`, 2× depth!) | **89.84%** (`T=6`, `1.88 MB`, `3.99 ms`) | `5.15×` · **+63.7 pp** vs flat · **99.74%** top-1 agree |
 | **E8: Real 9×9 Sudoku (`6.7e21` space)** | Exact Board | 19.53% (iso-param flat `T=1`) | **97.66%** (`T=12` / self-verify `2.77` loops) | **97.66%** (self-verify `2.79` loops, `1.85 MB`) | `5.22×` · **+78.1 pp (5×)** vs flat · **99.9%** top-1 agree |
+| **E11: Byte-BPE + Smear + QK1.15 + DWQ** | UTF-8 BPB | 2.5764 (E3 Q4) / 2.5694 (E3 FP32) | **2.5591** (`53.42` PPL, `T=3`) | **2.5623** (post-DWQ, `2.62 ms`) | `5.03×` · **4-bit Q4 beats old FP32** (`-0.0141` Q4 Δ) |
 
 ## Reproduce Locally on Apple Silicon (MLX)
 

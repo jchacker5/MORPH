@@ -1,0 +1,103 @@
+{
+  "experiment": "E11_CausalSmear_QKSharp115_and_DWQLite",
+  "params": 2658589,
+  "train_seconds": 128.12,
+  "dwq_seconds": 4.56,
+  "baseline_e3": {
+    "params": 2658333,
+    "fp32_best_bpb": 2.5694,
+    "q4_bpb": 2.5764
+  },
+  "e11_fp32_fixed": {
+    "T=1": {
+      "utf8_bpb": 2.5866,
+      "token_ppl": 55.76
+    },
+    "T=2": {
+      "utf8_bpb": 2.5676,
+      "token_ppl": 54.13
+    },
+    "T=3": {
+      "utf8_bpb": 2.5591,
+      "token_ppl": 53.42
+    },
+    "T=4": {
+      "utf8_bpb": 2.5623,
+      "token_ppl": 53.69
+    }
+  },
+  "e11_fp32_best_bpb": 2.5591,
+  "q4_before_dwq": {
+    "T=3": {
+      "utf8_bpb": 2.5665,
+      "token_ppl": 54.04
+    },
+    "T=4": {
+      "utf8_bpb": 2.5687,
+      "token_ppl": 54.23
+    },
+    "best_bpb": 2.5665
+  },
+  "q4_after_dwq": {
+    "T=3": {
+      "utf8_bpb": 2.5623,
+      "token_ppl": 53.69
+    },
+    "T=4": {
+      "utf8_bpb": 2.5643,
+      "token_ppl": 53.85
+    },
+    "best_bpb": 2.5623
+  },
+  "delta_q4_bpb_vs_main": -0.0141,
+  "verdict": "KEEP",
+  "firstlight_before_dwq": {
+    "fp_bytes": 10634356,
+    "q_bytes": 2114676,
+    "compression_ratio": 5.03,
+    "final_state_rel_drift": 0.08934,
+    "per_loop": {
+      "loop_1": {
+        "top1_agreement": 0.8564,
+        "kl_fp_to_q": 0.032098
+      },
+      "loop_2": {
+        "top1_agreement": 0.876,
+        "kl_fp_to_q": 0.023778
+      },
+      "loop_3": {
+        "top1_agreement": 0.875,
+        "kl_fp_to_q": 0.021987
+      },
+      "loop_4": {
+        "top1_agreement": 0.873,
+        "kl_fp_to_q": 0.02177
+      }
+    }
+  },
+  "firstlight_after_dwq": {
+    "fp_bytes": 10634356,
+    "q_bytes": 2114676,
+    "compression_ratio": 5.03,
+    "final_state_rel_drift": 0.09844,
+    "per_loop": {
+      "loop_1": {
+        "top1_agreement": 0.8516,
+        "kl_fp_to_q": 0.032607
+      },
+      "loop_2": {
+        "top1_agreement": 0.8799,
+        "kl_fp_to_q": 0.023203
+      },
+      "loop_3": {
+        "top1_agreement": 0.8799,
+        "kl_fp_to_q": 0.020266
+      },
+      "loop_4": {
+        "top1_agreement": 0.874,
+        "kl_fp_to_q": 0.020528
+      }
+    }
+  },
+  "batch1_q4_ms": 2.617
+}
