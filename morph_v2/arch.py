@@ -48,6 +48,8 @@ class MorphV2Config:
     z_loss_weight: float = 1e-4
     tie_embeddings: bool = True
     causal: bool = True
+    use_causal_smear: bool = True
+    qk_sharpness: float = 1.15
     num_classes: Optional[int] = None  # None = LM head; int = classification readout
     norm_reg_weight: float = 0.0
 
@@ -109,8 +111,9 @@ class Attention(nn.Module):
         self.v_proj = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
         self.o_proj = nn.Linear(cfg.n_heads * self.head_dim, cfg.d_model, bias=False)
 
-        # Per-head QK-RMSNorm (pre-RoPE, FP32-safe)
+        # Per-head QK-RMSNorm (pre-RoPE, FP32-safe; nanochat qk_sharpness boost)
         self.q_norm = nn.RMSNorm(self.head_dim, eps=1e-6)
+        self.q_norm.weight = mx.full((self.head_dim,), cfg.qk_sharpness, dtype=mx.float32)
         self.k_norm = nn.RMSNorm(self.head_dim, eps=1e-6)
 
         if self.is_global_nope:
@@ -293,6 +296,10 @@ class MorphV2(nn.Module):
         self.cfg = cfg
         self.embed_tokens = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.embed_norm = nn.RMSNorm(cfg.d_model, eps=1e-6)
+        # modded-nanogpt causal 1-token Smear gate (E11 KEEP: +256 FP32 params, zero-init)
+        self.smear_gate = (
+            mx.zeros((cfg.d_model,), dtype=mx.float32) if (cfg.causal and cfg.use_causal_smear) else None
+        )
 
         # Prelude blocks (first layer is RoPE unless all_nope)
         self.prelude = [
@@ -374,6 +381,9 @@ class MorphV2(nn.Module):
 
     def forward_prelude(self, tokens: mx.array):
         h = self.embed_norm(self.embed_tokens(tokens) * math.sqrt(self.cfg.d_model))
+        if self.smear_gate is not None:
+            h_prev = mx.concatenate([mx.zeros_like(h[:, :1, :]), h[:, :-1, :]], axis=1)
+            h = h + mx.tanh(self.smear_gate).astype(h.dtype) * h_prev
         v0 = None
         for i, blk in enumerate(self.prelude):
             if i == 0 and self.cfg.use_v0_residual:

@@ -65,6 +65,7 @@ def is_no_wd_param(path: str, arr: mx.array) -> bool:
         "ssmax",
         "v0_",
         "skip_scale",
+        "smear_gate",
         "router",
     )
     return any(k in path for k in no_wd)

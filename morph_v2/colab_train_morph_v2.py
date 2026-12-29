@@ -169,6 +169,7 @@ class MorphAttention(nn.Module):
         self.v_proj = QATLinear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False, quantize_4bit=False)
         self.o_proj = QATLinear(cfg.n_heads * self.head_dim, cfg.d_model, bias=False, quantize_4bit=False)
         self.q_norm = RMSNorm(self.head_dim)
+        nn.init.constant_(self.q_norm.weight, 1.15)
         self.k_norm = RMSNorm(self.head_dim)
         self.v0_curr = nn.Parameter(torch.full((max_visits,), 0.5))
         self.v0_skip = nn.Parameter(torch.full((max_visits,), 0.5))
@@ -274,6 +275,7 @@ class ColabMorphV2(nn.Module):
         self.cfg = cfg
         self.embed_tokens = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.embed_norm = RMSNorm(cfg.d_model)
+        self.smear_gate = nn.Parameter(torch.zeros(cfg.d_model))
         self.prelude = nn.ModuleList([PeriLNBlock(cfg, is_global_nope=False, is_core=False) for _ in range(cfg.n_prelude)])
         self.core = nn.ModuleList([
             PeriLNBlock(cfg, is_global_nope=((i + 1) % 4 == 0) or (i == cfg.n_core - 1), is_core=True)
@@ -314,6 +316,8 @@ class ColabMorphV2(nn.Module):
 
     def forward_loss(self, input_ids: torch.Tensor, targets: torch.Tensor, n_loops: int = 4) -> torch.Tensor:
         h = self.embed_norm(self.embed_tokens(input_ids) * math.sqrt(self.cfg.d_model))
+        h_prev = torch.cat([torch.zeros_like(h[:, :1, :]), h[:, :-1, :]], dim=1)
+        h = h + torch.tanh(self.smear_gate).to(h.dtype) * h_prev
         v0 = None
         for i, blk in enumerate(self.prelude):
             if i == 0:
@@ -380,7 +384,7 @@ class PyTorchHybridNorMuonAdamW:
         bc1 = 1.0 - self.beta1 ** self.t
         bc2 = 1.0 - self.beta2 ** self.t
         exclude_muon = ("embed_tokens", "lm_head", "message_gate", "adaln", "router")
-        no_wd = ("embed_tokens", "lm_head", "message_gate", "adaln", "norm", "ssmax", "v0_", "skip_scale", "router")
+        no_wd = ("embed_tokens", "lm_head", "message_gate", "adaln", "norm", "ssmax", "v0_", "skip_scale", "smear_gate", "router")
 
         for name, p in self.model.named_parameters():
             if p.grad is None:
