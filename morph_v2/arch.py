@@ -551,9 +551,10 @@ def fixed_prior_multi_step_loss(
     n_loops: int,
     prefix: int = 0,
     alpha_depth: float = 0.5,
+    opd_weight: float = 0.0,
     k_bwd: int = 4,
 ) -> mx.array:
-    """Stage-1 Fixed-Prior Multi-Step Loss (zero halting entanglement)."""
+    """Stage-1 Fixed-Prior Multi-Step Loss with optional LoopOPD online self-distillation (E13 KEEP)."""
     exits, h_final = model(tokens, n_loops=n_loops, return_all_exits=True, k_bwd=k_bwd)
     raw_w = [math.exp(alpha_depth * (t + 1) / n_loops) for t in range(n_loops)]
     total_w = sum(raw_w)
@@ -567,6 +568,18 @@ def fixed_prior_multi_step_loss(
             ce = nn.losses.cross_entropy(logits, targets, reduction="mean")
         loss = loss + w * ce
 
+    # Optional LoopOPD online self-distillation: stop_grad(exits[-1]) -> earlier exits 0..n_loops-2
+    if opd_weight > 0.0 and n_loops >= 2:
+        t_logits = exits[-1][:, prefix:] if exits[-1].ndim == 3 else exits[-1]
+        p_t = mx.stop_gradient(mx.softmax(t_logits, axis=-1))
+        log_pt = mx.log(mx.maximum(p_t, 1e-8))
+        kd_acc = mx.array(0.0, dtype=mx.float32)
+        for t in range(n_loops - 1):
+            s_logits = exits[t][:, prefix:] if exits[t].ndim == 3 else exits[t]
+            log_q = s_logits - mx.logsumexp(s_logits, axis=-1, keepdims=True)
+            kd_acc = kd_acc + mx.mean(mx.sum(p_t * (log_pt - log_q), axis=-1))
+        loss = loss + opd_weight * (kd_acc / float(n_loops - 1))
+
     # Fused FP32 z-loss on final pass
     if model.cfg.z_loss_weight > 0.0:
         final_logits = exits[-1][:, prefix:] if exits[-1].ndim == 3 else exits[-1]
@@ -578,6 +591,29 @@ def fixed_prior_multi_step_loss(
         loss = loss + model.cfg.norm_reg_weight * rms
 
     return loss
+
+
+class LoopMTPHead(nn.Module):
+    """Training-only 2-step LoopMTP lookahead projection (E13 KEEP; dropped at inference)."""
+
+    def __init__(self, d_model: int):
+        super().__init__()
+        self.mtp_norm = nn.RMSNorm(d_model, eps=1e-6)
+        self.mtp_proj = nn.Linear(d_model, d_model, bias=False)
+        self.mtp_proj.weight = mx.random.normal(self.mtp_proj.weight.shape, scale=0.02)
+
+    def __call__(self, h_final: mx.array, model: MorphV2) -> mx.array:
+        z = model.final_norm(self.mtp_proj(self.mtp_norm(h_final)))
+        if model.lm_head is not None:
+            return model.lm_head(z).astype(mx.float32)
+        return model.embed_tokens.as_linear(z).astype(mx.float32)
+
+
+def sample_deep_biased_k(rng: np.random.Generator, max_train_loops: int = 4) -> int:
+    """Deep-biased Mixed-K (E13 KEEP): linearly ramps depth probability while always including K=1."""
+    ks = np.arange(1, max_train_loops + 1, dtype=np.int32)
+    probs = ks.astype(np.float64) / float(ks.sum())
+    return int(rng.choice(ks, p=probs))
 
 
 def sample_mixed_k(rng: np.random.Generator, max_train_loops: int = 4, tail_max: int = 6) -> int:

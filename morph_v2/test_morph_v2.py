@@ -18,7 +18,7 @@ from mlx.utils import tree_flatten
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from morph_v2.arch import MessageGate, MorphV2, MorphV2Config, fixed_prior_multi_step_loss  # noqa: E402
+from morph_v2.arch import LoopMTPHead, MessageGate, MorphV2, MorphV2Config, fixed_prior_multi_step_loss, sample_deep_biased_k  # noqa: E402
 from morph_v2.optim import HybridNorMuonAdamW, WeightEMA, polar_express_orthogonalize, wsd_lr_mult  # noqa: E402
 from morph_v2.quant import clone_and_quantize_mixed_4bit, dwq_lite_polish, firstlight_loop_drift, morph_v2_quant_predicate  # noqa: E402
 
@@ -117,12 +117,21 @@ def test_training_step_causal_and_bidirectional():
         ema = WeightEMA(m, decay=0.99)
         x = mx.random.randint(0, 32, (4, 16))
         y = mx.random.randint(0, 32, (4, 16))
-        vg = nn.value_and_grad(m, lambda mod, a, b: fixed_prior_multi_step_loss(mod, a, b, n_loops=3))
+        vg = nn.value_and_grad(m, lambda mod, a, b: fixed_prior_multi_step_loss(mod, a, b, n_loops=3, opd_weight=0.10))
         loss, grads = vg(m, x, y)
         opt.update(m, grads, lr_mult=1.0)
         ema.update(m)
         mx.eval(loss, m.parameters(), opt.state, ema.shadow)
         assert float(loss.item()) > 0.0 and not mx.isnan(loss).item()
+    # Verify LoopMTPHead + sample_deep_biased_k (E13 KEEP)
+    import numpy as np
+    mtp = LoopMTPHead(128)
+    _, h = m(x, n_loops=2)
+    mtp_logits = mtp(h, m)
+    mx.eval(mtp_logits)
+    assert mtp_logits.shape == (4, 16, 32)
+    ks = [sample_deep_biased_k(np.random.default_rng(i), max_train_loops=4) for i in range(64)]
+    assert min(ks) == 1 and max(ks) == 4
     print("[PASS] test_training_step_causal_and_bidirectional")
 
 
