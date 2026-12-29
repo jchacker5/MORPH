@@ -24,6 +24,7 @@ MORPH v2 resolves every failure mode identified in the original MORPH v1 report 
 | **E5.2: $S_5$ Group (`L=16..32`, 120-way)** | Final-Tok Acc | 0.78% (chance `0.83%`) | 1.04% (barren plateau w/o prefix/curriculum) | 0.78% | Confirms $NC^1$ needs curriculum/prefix supervision |
 | **E6.2: Unique 4×4 Sudoku (TRM Loop)** | Exact Board | 87.30% (iso-param flat `T=1`) | **100.00%** (`T=4,6,8`, 512/512 unseen!) | **100.00%** (`T=6`, `534 KB`) | `5.03×` · KL shrinks **55×** (`5e-4 → 9e-6`) |
 | **E7: Unseen 6×6 Sudoku (28.2M space)** | Exact Board | 26.17% (iso-param flat `T=1`) | **89.84%** (`T=4`) / **88.48%** (`T=12`, 2× depth!) | **89.84%** (`T=6`, `1.88 MB`, `3.99 ms`) | `5.15×` · **+63.7 pp** vs flat · **99.74%** top-1 agree |
+| **E8: Real 9×9 Sudoku (`6.7e21` space)** | Exact Board | 19.53% (iso-param flat `T=1`) | **97.66%** (`T=12` / self-verify `2.77` loops) | **97.66%** (self-verify `2.79` loops, `1.85 MB`) | `5.22×` · **+78.1 pp (5×)** vs flat · **99.9%** top-1 agree |
 
 ## Reproduce Locally on Apple Silicon (MLX)
 
@@ -47,6 +48,9 @@ From the MORPH repository root:
 
 # E7: Unseen 6x6 Sudoku (28.2M Board Space, +63.7 pp over Flat in 4-Bit MLX)
 .venv/bin/python morph_v2/exp_e7_sudoku6x6.py --train-pool 6000 --test-size 512 --steps 2000 --batch 64 --seed 42 --out morph_v2/results_e7_sudoku6x6.json
+
+# E8: Real 9x9 Sudoku (81 cells, 97.66% Exact in 4-Bit MLX @ 2.79 mean loops vs 19.53% Flat)
+.venv/bin/python morph_v2/exp_e8_sudoku9x9.py --train-pool 8000 --test-size 256 --steps 2000 --batch 64 --seed 42 --out morph_v2/results_e8_sudoku9x9.json
 ```
 
 ## Google Colab (L4 / A100) Scale-Up → 4-Bit MLX
