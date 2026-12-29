@@ -286,6 +286,10 @@ class ColabMorphV2(nn.Module):
         self.skip_scale = nn.Parameter(torch.tensor(0.1))
         self.final_norm = RMSNorm(cfg.d_model)
         self.lm_head = nn.Linear(cfg.d_model, cfg.vocab_size, bias=False)
+        # Training-only LoopMTP (E13 KEEP: stripped on checkpoint export -> 0 inference params)
+        self.mtp_norm = RMSNorm(cfg.d_model)
+        self.mtp_proj = nn.Linear(cfg.d_model, cfg.d_model, bias=False)
+        nn.init.normal_(self.mtp_proj.weight, std=0.02)
         self._apply_mup_init()
 
     def _apply_mup_init(self) -> None:
@@ -327,6 +331,8 @@ class ColabMorphV2(nn.Module):
         e = h
         prev_out = e
         losses = []
+        logits_first = None
+        logits_last = None
         for t in range(n_loops):
             h_next = checkpoint(self._core_pass, h, e, v0, prev_out, t, use_reentrant=False)
             prev_out = h_next
@@ -337,11 +343,27 @@ class ColabMorphV2(nn.Module):
                     c = blk(c, v0, 0)
                 logits = self.lm_head(self.final_norm(c)).float()
                 ce = F.cross_entropy(logits.view(-1, logits.size(-1)), targets.view(-1))
-                if t == n_loops - 1 and self.cfg.z_loss_weight > 0:
-                    lse = torch.logsumexp(logits, dim=-1)
-                    ce = ce + self.cfg.z_loss_weight * lse.pow(2).mean()
+                if t == 0:
+                    logits_first = logits
+                if t == n_loops - 1:
+                    logits_last = logits
+                    if self.cfg.z_loss_weight > 0:
+                        lse = torch.logsumexp(logits, dim=-1)
+                        ce = ce + self.cfg.z_loss_weight * lse.pow(2).mean()
                 losses.append(ce)
-        return sum(losses) / len(losses)
+        total = sum(losses) / len(losses)
+        # E13 KEEP: LoopOPD online self-distillation (stop_grad final -> first pass)
+        if n_loops >= 2 and logits_first is not None and logits_last is not None:
+            p_t = F.softmax(logits_last.detach(), dim=-1)
+            log_q = F.log_softmax(logits_first, dim=-1)
+            kl = (p_t * (p_t.clamp_min(1e-8).log() - log_q)).sum(dim=-1).mean()
+            total = total + 0.10 * kl
+        # E13 KEEP: LoopMTP 2-step lookahead auxiliary loss (dropped at inference)
+        if targets.size(1) > 1:
+            mtp_logits = self.lm_head(self.final_norm(self.mtp_proj(self.mtp_norm(h)))).float()
+            ce_mtp = F.cross_entropy(mtp_logits[:, :-1].reshape(-1, mtp_logits.size(-1)), targets[:, 1:].reshape(-1))
+            total = total + 0.15 * ce_mtp
+        return total
 
 
 class PyTorchHybridNorMuonAdamW:
@@ -464,7 +486,9 @@ def run_scratch_track(args):
         texts = [next(it)["text"] for _ in range(args.batch)]
         enc = tok(texts, truncation=True, max_length=args.seq_len + 1, padding="max_length", return_tensors="pt")
         ids = enc["input_ids"].to(device)
-        n_loops = int(torch.randint(1, cfg.max_loops + 1, (1,)).item())
+        # E13 KEEP: Deep-biased Mixed-K sampling (linearly ramps probability with depth)
+        k_weights = torch.arange(1, cfg.max_loops + 1, dtype=torch.float32)
+        n_loops = int(torch.multinomial(k_weights, 1).item()) + 1
         model.zero_grad(set_to_none=True)
         with torch.amp.autocast(device_type=device, dtype=torch.bfloat16, enabled=(device == "cuda")):
             loss = model.forward_loss(ids[:, :-1], ids[:, 1:], n_loops=n_loops)
@@ -479,7 +503,10 @@ def run_scratch_track(args):
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    save_file({k: v.cpu().to(torch.bfloat16).contiguous() for k, v in ema.items()}, str(out_dir / "model.safetensors"))
+    save_file(
+        {k: v.cpu().to(torch.bfloat16).contiguous() for k, v in ema.items() if not k.startswith("mtp_")},
+        str(out_dir / "model.safetensors"),
+    )
     (out_dir / "config.json").write_text(json.dumps(cfg.__dict__, indent=2) + "\n")
     print(f"Saved EMA Colab checkpoint to {out_dir}. Convert on M4 with morph_v2/convert_to_mlx.py!")
 

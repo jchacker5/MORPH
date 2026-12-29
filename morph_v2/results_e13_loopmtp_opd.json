@@ -1,0 +1,121 @@
+{
+  "experiment": "E13_LoopMTP_LoopOPD_DeepBiasedK",
+  "inference_params": 2658589,
+  "train_params": 2724381,
+  "train_seconds": 205.1,
+  "dwq_seconds": 6.03,
+  "baseline_main_e11": {
+    "params": 2658589,
+    "fp32_best_bpb": 2.5591,
+    "q4_bpb": 2.5623,
+    "batch1_q4_ms": 2.617
+  },
+  "e13_fp32_fixed": {
+    "T=1": {
+      "utf8_bpb": 2.56,
+      "token_ppl": 53.5
+    },
+    "T=2": {
+      "utf8_bpb": 2.5358,
+      "token_ppl": 51.52
+    },
+    "T=3": {
+      "utf8_bpb": 2.5289,
+      "token_ppl": 50.97
+    },
+    "T=4": {
+      "utf8_bpb": 2.5302,
+      "token_ppl": 51.08
+    }
+  },
+  "e13_fp32_best_bpb": 2.5289,
+  "q4_before_dwq": {
+    "T=1": {
+      "utf8_bpb": 2.5566,
+      "token_ppl": 53.21
+    },
+    "T=2": {
+      "utf8_bpb": 2.5334,
+      "token_ppl": 51.33
+    },
+    "T=3": {
+      "utf8_bpb": 2.5271,
+      "token_ppl": 50.83
+    },
+    "T=4": {
+      "utf8_bpb": 2.5288,
+      "token_ppl": 50.96
+    },
+    "best_bpb": 2.5271
+  },
+  "q4_after_dwq": {
+    "T=1": {
+      "utf8_bpb": 2.5524,
+      "token_ppl": 52.87
+    },
+    "T=2": {
+      "utf8_bpb": 2.5291,
+      "token_ppl": 50.99
+    },
+    "T=3": {
+      "utf8_bpb": 2.5234,
+      "token_ppl": 50.54
+    },
+    "T=4": {
+      "utf8_bpb": 2.525,
+      "token_ppl": 50.66
+    },
+    "best_bpb": 2.5234
+  },
+  "delta_q4_bpb_vs_main": -0.0389,
+  "verdict": "KEEP",
+  "firstlight_before_dwq": {
+    "fp_bytes": 10634356,
+    "q_bytes": 2114676,
+    "compression_ratio": 5.03,
+    "final_state_rel_drift": 0.08803,
+    "per_loop": {
+      "loop_1": {
+        "top1_agreement": 0.8486,
+        "kl_fp_to_q": 0.029526
+      },
+      "loop_2": {
+        "top1_agreement": 0.8818,
+        "kl_fp_to_q": 0.023344
+      },
+      "loop_3": {
+        "top1_agreement": 0.875,
+        "kl_fp_to_q": 0.020693
+      },
+      "loop_4": {
+        "top1_agreement": 0.8779,
+        "kl_fp_to_q": 0.020115
+      }
+    }
+  },
+  "firstlight_after_dwq": {
+    "fp_bytes": 10634356,
+    "q_bytes": 2114676,
+    "compression_ratio": 5.03,
+    "final_state_rel_drift": 0.09682,
+    "per_loop": {
+      "loop_1": {
+        "top1_agreement": 0.8477,
+        "kl_fp_to_q": 0.028651
+      },
+      "loop_2": {
+        "top1_agreement": 0.8877,
+        "kl_fp_to_q": 0.022149
+      },
+      "loop_3": {
+        "top1_agreement": 0.8838,
+        "kl_fp_to_q": 0.01953
+      },
+      "loop_4": {
+        "top1_agreement": 0.874,
+        "kl_fp_to_q": 0.019549
+      }
+    }
+  },
+  "batch1_q4_ms": 8.21
+}
