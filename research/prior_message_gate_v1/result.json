@@ -1,0 +1,140 @@
+{
+  "protocol_sha256": "6e3b40753b342d4e3f65146844b88dfe9e315f9ea3ce7a9714c72512f12a3691",
+  "source_torch_port_sha256": "d14194976b788ca8136e79f6b299e5d9a82d48a5bb7d89857405a3c99f89ea13",
+  "base_sha256": "f5427a265db93ae777e7fcffc1e748552174ca205b92a9fa0a62c1b526eeff03",
+  "base_state_digest": "2a197c2d39875d67d56b12c4cc1e0e17248c2fa511cca89c5d7ff08cf29cb92a",
+  "train_region_sha256": "8564bb90b6305620187b212d62ee40694e1b3639401878b3fdc4ec395016ec4a",
+  "validation_region_sha256": "ef3b6eb3897a96dde32bc0b42686ea22f84dbf93746e611936b431d2a9524fac",
+  "means": {
+    "matched_prelude": [
+      2.4864478886367,
+      2.4792274120185387,
+      2.4792274120185387,
+      2.4792274120185387
+    ],
+    "prior_message": [
+      2.4864478886367,
+      2.484451170060183,
+      2.483939373577694,
+      2.483991460434426
+    ]
+  },
+  "checks": {
+    "t1_exact": true,
+    "mean_t2_beats_t1_by_0_02": false,
+    "mean_t2_beats_control_by_0_01": false,
+    "no_seed_t2_regression": false
+  },
+  "passes": false,
+  "rows": [
+    {
+      "seed": 17,
+      "arm": "matched_prelude",
+      "validation": {
+        "bpb": [
+          2.4864478886367,
+          2.4790336592304536,
+          2.4790336592304536,
+          2.4790336592304536
+        ],
+        "windows": 192,
+        "bytes": 9216,
+        "first_pass_bitwise_equal": true
+      },
+      "gate_sha256": "fff6059664e2639927e075f175faf6d3bed441614c79cc27e96cffcf6aa99aa7",
+      "gate_rms": 0.04842514544725418,
+      "training_seconds": 3.606381888006581
+    },
+    {
+      "seed": 17,
+      "arm": "prior_message",
+      "validation": {
+        "bpb": [
+          2.4864478886367,
+          2.482192263932425,
+          2.482254908613002,
+          2.4822780832752054
+        ],
+        "windows": 192,
+        "bytes": 9216,
+        "first_pass_bitwise_equal": true
+      },
+      "gate_sha256": "0db6bf0c867c125f7d7f972db984c00dd9674769b0b240baa0bda70b30f39103",
+      "gate_rms": 0.021713707596063614,
+      "training_seconds": 3.433590255008312
+    },
+    {
+      "seed": 29,
+      "arm": "matched_prelude",
+      "validation": {
+        "bpb": [
+          2.4864478886367,
+          2.478775986223799,
+          2.478775986223799,
+          2.478775986223799
+        ],
+        "windows": 192,
+        "bytes": 9216,
+        "first_pass_bitwise_equal": true
+      },
+      "gate_sha256": "f9835b8f3136597893a154ce74dafdd1c18a4a69fca24f637d5939a70401f700",
+      "gate_rms": 0.050459906458854675,
+      "training_seconds": 3.6563585929980036
+    },
+    {
+      "seed": 29,
+      "arm": "prior_message",
+      "validation": {
+        "bpb": [
+          2.4864478886367,
+          2.481261508157843,
+          2.4813868405146593,
+          2.4813901511806886
+        ],
+        "windows": 192,
+        "bytes": 9216,
+        "first_pass_bitwise_equal": true
+      },
+      "gate_sha256": "d97cccfcd2971e72d517f0fc9e8b4834805a575da4f3ce9ad09465e06b3ed98e",
+      "gate_rms": 0.021855903789401054,
+      "training_seconds": 3.589060308004264
+    },
+    {
+      "seed": 41,
+      "arm": "matched_prelude",
+      "validation": {
+        "bpb": [
+          2.4864478886367,
+          2.479872590601363,
+          2.479872590601363,
+          2.479872590601363
+        ],
+        "windows": 192,
+        "bytes": 9216,
+        "first_pass_bitwise_equal": true
+      },
+      "gate_sha256": "c68322e6fc998fb4723ea96716eb4f5ef7b34a2a4eb715455d069cc8d796c4d0",
+      "gate_rms": 0.049647316336631775,
+      "training_seconds": 3.5410282249795273
+    },
+    {
+      "seed": 41,
+      "arm": "prior_message",
+      "validation": {
+        "bpb": [
+          2.4864478886367,
+          2.4898997380902794,
+          2.4881763716054213,
+          2.488306146847385
+        ],
+        "windows": 192,
+        "bytes": 9216,
+        "first_pass_bitwise_equal": true
+      },
+      "gate_sha256": "25731c8c8365f4227a5aabdb54f29289673af383fb72423cdc25487147d610d9",
+      "gate_rms": 0.0227553378790617,
+      "training_seconds": 3.315204767975956
+    }
+  ],
+  "holdout_scored": false
+}

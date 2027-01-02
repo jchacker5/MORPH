@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "experiment": "zero-init frozen prior-message gate vs matched prelude-only control",
+  "source_checkpoint_sha256": "f5427a265db93ae777e7fcffc1e748552174ca205b92a9fa0a62c1b526eeff03",
+  "seed": [
+    17,
+    29,
+    41
+  ],
+  "updates": 160,
+  "batch": 8,
+  "lr": 0.003,
+  "optimizer": "Adam, gate only",
+  "trainable_params_per_arm": 96,
+  "frozen_params": 117793,
+  "train_split": "original corpus first 80%; no test region read",
+  "validation": "original 80–90% region, 192 deterministic windows; pre-existing validation known from earlier experiments, no adjustment here",
+  "depth": 4,
+  "loss": "0.5 T2 CE+0.25 T3 CE+0.25 T4 CE; same all forward operations except message source",
+  "acceptance": [
+    "first-pass bitwise parity",
+    "mean candidate T2 <= candidate T1-0.02 BPB",
+    "mean candidate T2 <= control T2-0.01 BPB",
+    "every candidate seed T2 <= T1"
+  ],
+  "decision": "reject if any criterion fails; even passing result requires fresh confirmatory holdout; no stock Mini benchmark comparability"
+}

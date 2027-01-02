@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "47f59af34f9c2dc246a7f12383d9ad9c1f525796",
+  "sources": [
+    "https://thinkingmachines.ai/news/inkling-2-mini/",
+    "https://spacexsi.com/news/grok-5"
+  ],
+  "benchmark_coverage": {
+    "displayed_rows": 65,
+    "distinct_conditions": 71,
+    "verified_comparable_morph_scores": 0,
+    "unavailable_internal_conditions": 3,
+    "accuracy": null
+  },
+  "baseline": {
+    "parameters": 117793,
+    "checkpoint_sha256": "f5427a265db93ae777e7fcffc1e748552174ca205b92a9fa0a62c1b526eeff03",
+    "unit": "bits_per_byte",
+    "evidence": "results/lm_followup/capstone.json"
+  },
+  "experiments": [
+    {
+      "rank": 1,
+      "hypothesis": "middle-layer recurrence",
+      "status": "proposed",
+      "result": null
+    },
+    {
+      "rank": 2,
+      "hypothesis": "zero-initialized recurrent gate",
+      "status": "tested_rejected",
+      "result": {
+        "path": "research/prior_message_gate_v1/result.json",
+        "sha256": "6f06b87bcd57c18d9324c640f024a758817989074166043ef88364feb847263b",
+        "protocol": "research/prior_message_gate_v1/protocol.json",
+        "report": "research/prior_message_gate_v1/README.md",
+        "single_pass_exact": true,
+        "means_bpb": {
+          "matched_prelude": [
+            2.4864478886367,
+            2.4792274120185387,
+            2.4792274120185387,
+            2.4792274120185387
+          ],
+          "prior_message": [
+            2.4864478886367,
+            2.484451170060183,
+            2.483939373577694,
+            2.483991460434426
+          ]
+        },
+        "checks": {
+          "t1_exact": true,
+          "mean_t2_beats_t1_by_0_02": false,
+          "mean_t2_beats_control_by_0_01": false,
+          "no_seed_t2_regression": false
+        },
+        "heldout_scored": false,
+        "pass": false,
+        "disposition": "retain_baseline_no_promotion"
+      }
+    },
+    {
+      "rank": 3,
+      "hypothesis": "variable-depth curriculum",
+      "status": "proposed",
+      "result": null
+    },
+    {
+      "rank": 4,
+      "hypothesis": "sparse experts, prune/heal",
+      "status": "proposed",
+      "result": null
+    },
+    {
+      "rank": 5,
+      "hypothesis": "quantization-aware precision",
+      "status": "proposed",
+      "result": null
+    },
+    {
+      "rank": 6,
+      "hypothesis": "data factory, provenance and heldout",
+      "status": "proposed",
+      "result": null
+    },
+    {
+      "rank": 7,
+      "hypothesis": "verifiable reward learning",
+      "status": "proposed",
+      "result": null
+    },
+    {
+      "rank": 8,
+      "hypothesis": "unified resumable rollout and evaluation",
+      "status": "proposed",
+      "result": null
+    },
+    {
+      "rank": 9,
+      "hypothesis": "retrieval, tools and memory",
+      "status": "proposed",
+      "result": null
+    },
+    {
+      "rank": 10,
+      "hypothesis": "efficiency and independent safety",
+      "status": "proposed",
+      "result": null
+    }
+  ],
+  "prior_reported_measurements": {
+    "provenance": "small-model study reported separately; raw receipts not in repository",
+    "alpha_0_1": {
+      "seeds": 3,
+      "validation_t1": {
+        "control": 2.43456,
+        "candidate": 2.44583
+      },
+      "validation_deeper_gain_bpb": 1.744,
+      "internal": {
+        "windows": 2323,
+        "bytes": 111504,
+        "t1_control": 2.7399366,
+        "t1_candidate": 2.7391842,
+        "deeper_gain_bpb": 1.690934
+      },
+      "external": {
+        "windows": 1828,
+        "bytes": 87744,
+        "t1_control": 2.437081,
+        "t1_candidate": 2.443013,
+        "deeper_gain_bpb": 1.635867
+      },
+      "observed_halt_depth": 1,
+      "disposition": "mechanism_only_no_realized_deeper_pass"
+    },
+    "progressive": {
+      "control_bpb": [
+        2.425868,
+        2.89398,
+        3.144842,
+        3.364814
+      ],
+      "candidate_bpb": [
+        2.438105,
+        2.665011,
+        2.892293,
+        3.11366
+      ],
+      "disposition": "rejected"
+    },
+    "prefix_router": {
+      "parameters": 97,
+      "train_windows_per_seed": 2048,
+      "validation_seeds": 3,
+      "validation_windows_per_seed": 192,
+      "routed": 0,
+      "validation_windows": 576,
+      "gain": 0,
+      "mean_depth": 1,
+      "heldout_opened": false,
+      "disposition": "rejected"
+    }
+  },
+  "next_gate_hypothesis": {
+    "status": "proposed",
+    "hypothesis": "zero-initialized low-rank prior-message transform on fresh serial-reasoning tasks",
+    "requirements": [
+      "same rank and trainable parameter count as input-only control",
+      "fresh preregistered graph/task families and paired seeds",
+      "preserve T1, beat matched control, independent holdout confirmation"
+    ]
+  }
+}
