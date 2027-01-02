@@ -165,12 +165,12 @@
   },
   "next_gate_hypothesis": {
     "status": "proposed",
-    "hypothesis": "qualify learned one-hop attention on fresh task-family partitions before recurrence",
+    "hypothesis": "longer-depth soft-state composition and separately learned halting without supplied target depth",
     "requirements": [
-      "no graph oracle",
-      "predeclare first-pass accuracy and retention threshold",
-      "freeze qualified one-hop backbone and match recurrent/input-only adapter budgets",
-      "paired seeds; all validation gates before independent heldout"
+      "new disjoint task families and predeclared depths 1–6",
+      "zero-adapter recurrence baseline and input-only/equal-compute control",
+      "per-seed one-hop retention plus long-depth correctness and actual learned stopping gate",
+      "no holdout before validation qualifies"
     ]
   },
   "research_report": "docs/research_report_2027_01_02.md",
@@ -239,5 +239,49 @@
     "ood_generated": false,
     "raw_receipt_recovered": false,
     "disposition": "reject_do_not_promote"
+  },
+  "onehop_backbone_qualification": {
+    "status": "verified_synthetic_first_pass_qualified_no_model_promotion",
+    "result": "research/onehop_backbone_v1/result.json",
+    "result_sha256": "9095127f60214967ad0dc257066dd6d3015e7cde8f1fc38dc0c0e7f81dfcc777",
+    "protocol": "research/onehop_backbone_v1/protocol.md",
+    "source": "research/onehop_backbone_v1/run.py",
+    "parameters": 1860,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "validation_correct": 2304,
+    "validation_denominator": 2304,
+    "wrong_query_correct": 0,
+    "role_swap_correct": 2304,
+    "holdout_generated": false,
+    "ood_generated": false,
+    "raw_receipts_privately_retained": true
+  },
+  "learned_soft_state_twohop": {
+    "status": "verified_structured_synthetic_composition_qualified_no_model_promotion",
+    "result": "research/learned_soft_state_twohop_v1/result.json",
+    "result_sha256": "0177e29569481a3588d216e660de8c05e94b81a7023f95dbc226a85cc320ad03",
+    "protocol": "research/learned_soft_state_twohop_v1/protocol.md",
+    "source": "research/learned_soft_state_twohop_v1/run.py",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "ranks": [
+      4,
+      8
+    ],
+    "validation_qualified": true,
+    "heldout_qualified": true,
+    "heldout_correct_per_rank": 1152,
+    "heldout_denominator_per_rank": 1152,
+    "zero_adapter_equals": true,
+    "known_supplied_hop": true,
+    "ood_generated": false,
+    "raw_receipts_privately_retained": true
   }
 }

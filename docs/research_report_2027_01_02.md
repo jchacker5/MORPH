@@ -33,7 +33,28 @@ Both ranks passed their narrow preregistered gates, with one-hop accuracy 768/76
 
 A subsequent learned attention experiment used true/decoy relation tokens rather than an engineered next-node oracle. The experiment owner reported three paired seeds, 1,152 two-hop validation cases per rank, T1 100/1,152 (8.68%), candidate T2 128/1,152 (11.11%, rank 4) and 138/1,152 (11.98%, rank 8), versus input-only controls 90/1,152 and 103/1,152. Both ranks passed zero of three complete per-seed gates, with one-hop regressions in two seeds. Held-out and OOD sets were not generated or scored. The original cloud worker restarted before its raw artifacts were recovered; see the [reported negative result and original reported digests](../research/learned_serial_v1/REPORTED_RESULT.md), not an independently archived exact receipt. No checkpoint is promoted.
 
-Next priority: qualify learned one-hop attention on fresh task families first, before another recurrence experiment; retain a matched input-only control, preserve one-hop accuracy and require every seed to pass before opening untouched holdout. Do not tune repeatedly on these already observed validation results.
+The previously proposed one-hop qualification and subsequent two-hop experiment are now measured separately below. Do not retune against the earlier failed validation data.
+
+### Follow-up: qualified learned one-hop and genuine soft-state two-hop composition
+
+The [one-hop protocol](../research/onehop_backbone_v1/protocol.md), [source](../research/onehop_backbone_v1/run.py) and [verified result](../research/onehop_backbone_v1/result.json) describe three genuinely trained 1,860-parameter single-attention models, not the earlier engineered graph oracle. Each seed 17/29/43 trained on 4,096 fresh graph families, 1,500 updates at batch 64, and evaluated on 768 disjoint families. All three scored 768/768 (aggregate 2,304/2,304). Wrong-query negative control 0/2,304 and role-swap diagnostic 2,304/2,304. Six finite-difference gradient checks passed. First-pass qualification generated no holdout or OOD. CPU wall time 4.963 seconds on the measured environment. Attention mass on the correct source/type edge differed substantially by seed (0.00172 vs 0.98700 and 0.98975); exact output scores do not establish identical internal mechanisms or interpretability.
+
+The next [two-hop protocol](../research/learned_soft_state_twohop_v1/protocol.md), [source](../research/learned_soft_state_twohop_v1/run.py) and [verified result](../research/learned_soft_state_twohop_v1/result.json) froze those exact first-pass checkpoints. Given the same raw true/decoy edge tokens, the recurrent arm feeds T1's **learned soft probability distribution** back as the query for a second learned attention visit, rather than a ground-truth intermediate endpoint or a hardcoded graph operation. The matched input-only arm reuses the original query. Both train same-rank readout residuals (rank 4: 144 parameters; rank 8: 288 parameters), on the same cached frozen features, fixed 400 updates with batch 64. A known supplied hop count selects first- or second-pass result: this is structured composition of a learned operation, **not learned halting or general reasoning**.
+
+The prior 14,592 graph identities were regenerated and split-hash checked before exclusion. Each seed used 3,072 fresh training families, 768 validation families and, only after all validation gates passed, 768 held-out families; each validation and held-out split is balanced across one-hop/two-hop. Counts below report two-hop rows per rank over three seeds; the ranks share the same tasks, not independent extra test samples.
+
+| Split / rank | T1 | Recurrent T2 | Input-only T2 | Zero-adapter recurrent T2 |
+|---|---:|---:|---:|---:|
+| Validation / 4 (n=1,152) | 89 | 1,152 | 119 | 1,152 |
+| Validation / 8 (n=1,152) | 89 | 1,152 | 109 | 1,152 |
+| Held-out / 4 (n=1,152) | 106 | 1,152 | 121 | 1,152 |
+| Held-out / 8 (n=1,152) | 106 | 1,152 | 107 | 1,152 |
+
+All six seed/rank conditions passed both validation and held-out gates, with one-hop 1,152/1,152 per rank and exact first-pass parity. Actual zero-adapter accuracy equals the trained recurrent result (100%), so **no low-rank training improvement was demonstrated**. The evidence supports composition of this specific learned primitive on a two-step task. It does not establish a general model, adaptive computation policy, out-of-distribution generalization, production promotion, or official benchmark superiority. No OOD set generated. The measured total CPU wall time was 1.398 seconds with cached frozen attention features, not inference throughput or a latency benchmark.
+
+The [one-hop](../research/onehop_backbone_v1/result.json) and [two-hop](../research/learned_soft_state_twohop_v1/result.json) receipts preserve exact source, protocol, split, prediction and checkpoint digests. All raw prediction counts and artifact digests were independently checked before retaining the complete private archives. Public repository contains code, preregistration and aggregate receipts only, not checkpoints or raw predictions. Exact two-hop reproduction requires the separately retained one-hop pilot archive matching its recorded hashes; run both scripts from fresh authorized copies, not the directory containing existing receipts. NumPy 2.3.5 was the measured runtime.
+
+Next proposed: use a new disjoint family of variable-depth graphs, hold the first-pass model fixed, evaluate zero-adapter repeated soft-state composition at depths 1–6, and separately learn a stopping decision without giving the stopping target depth at inference. Compare fixed depth and a parameter-/compute-matched control, report length-dependent and error-propagation results. Preregister per-seed accuracy, one-hop retention and compute gates before any holdout; no promotion unless both deeper quality and actual depth selection improve.
 
 ## Ten practical lessons and CPU-first experiments
 
