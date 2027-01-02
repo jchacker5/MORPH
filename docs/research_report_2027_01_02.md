@@ -54,7 +54,21 @@ All six seed/rank conditions passed both validation and held-out gates, with one
 
 The [one-hop](../research/onehop_backbone_v1/result.json) and [two-hop](../research/learned_soft_state_twohop_v1/result.json) receipts preserve exact source, protocol, split, prediction and checkpoint digests. All raw prediction counts and artifact digests were independently checked before retaining the complete private archives. Public repository contains code, preregistration and aggregate receipts only, not checkpoints or raw predictions. Exact two-hop reproduction requires the separately retained one-hop pilot archive matching its recorded hashes; run both scripts from fresh authorized copies, not the directory containing existing receipts. NumPy 2.3.5 was the measured runtime.
 
-Next proposed: use a new disjoint family of variable-depth graphs, hold the first-pass model fixed, evaluate zero-adapter repeated soft-state composition at depths 1–6, and separately learn a stopping decision without giving the stopping target depth at inference. Compare fixed depth and a parameter-/compute-matched control, report length-dependent and error-propagation results. Preregister per-seed accuracy, one-hop retention and compute gates before any holdout; no promotion unless both deeper quality and actual depth selection improve.
+### Frozen zero-adapter length generalization (verified)
+
+The exact three learned one-hop checkpoints were reused without adaptation, training or new parameters. The [preregistered protocol](../research/length_generalization_v1/protocol.md) excludes 28,416 previously used true/decoy permutation-pair identities and validates 384 new graph families per seed per depth, 3–7 visits. Each candidate query is the preceding soft predicted state; repeated-original-query control performs the same number of calls. The gold endpoint is available only to the fixture generator and grader. Depth is **externally supplied**, not learned. Same 12-node permutation-graph class; graph isomorphism and new node counts are not controlled.
+
+| Supplied depth | Candidate | Repeat-original | No-revisit candidate | No-revisit control |
+|---|---:|---:|---:|---:|
+| 3 | 1,152/1,152 | 193/1,152 | 858/858 | 0/858 |
+| 4 | 1,152/1,152 | 192/1,152 | 762/762 | 0/762 |
+| 5 | 1,152/1,152 | 274/1,152 | 689/689 | 0/689 |
+| 6 | 1,152/1,152 | 205/1,152 | 580/580 | 0/580 |
+| 7 | 1,152/1,152 | 394/1,152 | 500/500 | 0/500 |
+
+All 15 seed/depth gates passed and all predicted intermediate nodes were correct on all 5,760 distinct new families; all three first-pass states were bitwise preserved across arms. Independently regraded complete raw arrays and hashes: no-revisit total 3,389/3,389. Measured local NumPy CPU inference/evaluation loop wall time 0.933 s for this small fixture (excluding prior split reconstruction); not deployed latency. See [exact result](../research/length_generalization_v1/result.json), [source](../research/length_generalization_v1/run.py), and protocol. Raw arrays, inputs and previous private archive retained privately; no new weights or corpus published. This is a length-generalization diagnostic in a fixed graph representation, no reserve holdout, no official comparison, no model promotion.
+
+Next proposed: learned stopping from an observable goal-marker state on fresh graph structures, without externally supplied depth; assess size-generalizing architecture separately. The existing one-hot input/output architecture fixes node count at 12, so variable-size claims require a genuinely size-agnostic architecture. Do not give a hidden stopping target or true path to inference. Train a halting head on observable goal semantics, compare fixed maximum-depth and compute-matched controls, measure realized step counts, per-seed accuracy and premature/late stops on genuinely new family/structure and untouched heldout, and require preservation of the learned transition. Avoid repeating already-saturated supplied-depth tasks.
 
 ## Ten practical lessons and CPU-first experiments
 

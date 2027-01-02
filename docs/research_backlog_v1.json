@@ -165,12 +165,12 @@
   },
   "next_gate_hypothesis": {
     "status": "proposed",
-    "hypothesis": "longer-depth soft-state composition and separately learned halting without supplied target depth",
+    "hypothesis": "learned stopping from an observable goal-marker state on fresh graph structures, without externally supplied depth; assess size-generalizing architecture separately",
     "requirements": [
-      "new disjoint task families and predeclared depths 1–6",
-      "zero-adapter recurrence baseline and input-only/equal-compute control",
-      "per-seed one-hop retention plus long-depth correctness and actual learned stopping gate",
-      "no holdout before validation qualifies"
+      "fresh disjoint graph structure families, goal state or condition observable without supplied hop count",
+      "frozen transition and learned halting versus fixed maximum-depth and compute-matched controls",
+      "per-seed task accuracy, realized depth, premature/late stop rates, one-hop retention",
+      "size-agnostic architecture required for new node counts; no holdout until validation qualifies"
     ]
   },
   "research_report": "docs/research_report_2027_01_02.md",
@@ -282,6 +282,43 @@
     "zero_adapter_equals": true,
     "known_supplied_hop": true,
     "ood_generated": false,
+    "raw_receipts_privately_retained": true
+  },
+  "frozen_length_generalization": {
+    "status": "verified_same_graph_class_supplied_depth_length_pass_no_model_promotion",
+    "result": "research/length_generalization_v1/result.json",
+    "result_sha256": "67bc1c2f2ce3b8e708d877cd3f630280a202f4446916a21701d42c8918179a6b",
+    "source": "research/length_generalization_v1/run.py",
+    "protocol": "research/length_generalization_v1/protocol.md",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "depths": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "candidate_correct": 5760,
+    "denominator": 5760,
+    "no_revisit_correct": 3389,
+    "no_revisit_denominator": 3389,
+    "control_correct_per_depth": [
+      193,
+      192,
+      274,
+      205,
+      394
+    ],
+    "denominator_per_depth": 1152,
+    "seed_depth_passes": 15,
+    "trained_parameters": 0,
+    "known_supplied_hop": true,
+    "holdout_generated": false,
+    "official_comparison": false,
     "raw_receipts_privately_retained": true
   }
 }
