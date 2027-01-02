@@ -1,0 +1,1682 @@
+{
+  "protocol_sha256": "c60df90e77130aa5bd1627402bd4a5f9e0061371dd0cf6bb09103c9e85eeaa2c",
+  "source_sha256": "270f87ff7683c7ec4e86206f631e041b0aea569bca2e38026328b1ea708c95fb",
+  "base_result_sha256": "9095127f60214967ad0dc257066dd6d3015e7cde8f1fc38dc0c0e7f81dfcc777",
+  "twohop_result_sha256": "0177e29569481a3588d216e660de8c05e94b81a7023f95dbc226a85cc320ad03",
+  "prior_families_excluded": 28416,
+  "numpy": "2.3.5",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "planned_depths": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "count_per_seed_depth": 384,
+  "supplied_depth": true,
+  "zero_adapter": true,
+  "trained_parameters": 0,
+  "rows": [
+    {
+      "seed": 17,
+      "depth": 3,
+      "base_weight_sha256": "99a0d93b08f8d8cc6a2de87458acb3afab28a513bfed269b3caf1669809fcd48",
+      "dataset_sha256": "f2e386fa3d1e478f9882f9e16f4d326f488e28eac8814a74144dad8cb60cf1c8",
+      "raw_sha256": "7235254a0284848f0960aa39098b399d5ee50cb8b1854041c249cde8d4f4a396",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 57,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 291,
+            "n": 291
+          },
+          "control": {
+            "correct": 0,
+            "n": 291
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 327,
+            "n": 327
+          },
+          "control": {
+            "correct": 0,
+            "n": 327
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 32,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 57,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9993489993319997,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 29,
+      "depth": 3,
+      "base_weight_sha256": "1e25602cc3ccb8aebd1c02d75fde873708c898ae0f4cabfa010cc1c638eb802f",
+      "dataset_sha256": "e2eb0701625f3ce3b10d9906102640756d993beb4b10a176b0f9154a4639692e",
+      "raw_sha256": "6dd7110bc1656945ca450b634f2cc3f482d86b6c6b27fb498b0322704a401354",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 63,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 284,
+            "n": 284
+          },
+          "control": {
+            "correct": 0,
+            "n": 284
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 321,
+            "n": 321
+          },
+          "control": {
+            "correct": 0,
+            "n": 321
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 35,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 63,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.999984851346424,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 43,
+      "depth": 3,
+      "base_weight_sha256": "02be6b4a1029f9e764b2c48f0c702a5fbe2de91cbc811d8a624cce29ec041a76",
+      "dataset_sha256": "2559c3511309399a1079a9a02e2ae8e7c2fb8aa43eae19ee8de71c277bdfc4bc",
+      "raw_sha256": "38367bfbbba271cae176fff671ca1f046265935745531590ab3e0b5ea3169431",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 73,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 283,
+            "n": 283
+          },
+          "control": {
+            "correct": 0,
+            "n": 283
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 311,
+            "n": 311
+          },
+          "control": {
+            "correct": 0,
+            "n": 311
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 38,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 73,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999839837796678,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 17,
+      "depth": 4,
+      "base_weight_sha256": "99a0d93b08f8d8cc6a2de87458acb3afab28a513bfed269b3caf1669809fcd48",
+      "dataset_sha256": "55b7cded92ac796cdb29962f772d2476010199ac4d4445fd0db1e855524f7464",
+      "raw_sha256": "80708e721da363e14b6329822f18c38584f377e9bf8ebc774dd976737c6f428c",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 64,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 256,
+            "n": 256
+          },
+          "control": {
+            "correct": 0,
+            "n": 256
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 320,
+            "n": 320
+          },
+          "control": {
+            "correct": 0,
+            "n": 320
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 34,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 61,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 64,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9992949778035699,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 29,
+      "depth": 4,
+      "base_weight_sha256": "1e25602cc3ccb8aebd1c02d75fde873708c898ae0f4cabfa010cc1c638eb802f",
+      "dataset_sha256": "6927da363f10abbfe2f5b05d8e660a2f3942f94141fcd335a3ac5e575cc259c2",
+      "raw_sha256": "d60baace14a94e4ec91f8ef485db6bf37bd8821e3e66a461c5d914a8f4567ebf",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 66,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 245,
+            "n": 245
+          },
+          "control": {
+            "correct": 0,
+            "n": 245
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 318,
+            "n": 318
+          },
+          "control": {
+            "correct": 0,
+            "n": 318
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 28,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 62,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 66,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999848541281956,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 43,
+      "depth": 4,
+      "base_weight_sha256": "02be6b4a1029f9e764b2c48f0c702a5fbe2de91cbc811d8a624cce29ec041a76",
+      "dataset_sha256": "1e2b55328d237b755ea11b067a8ab0ef8d322747a30d01e0f25346a82e7fc5c2",
+      "raw_sha256": "5931a376a85dfb5aa607194fbc2d6ff9e92fbb13b2ad414fb6ce2149fe086389",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 62,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 261,
+            "n": 261
+          },
+          "control": {
+            "correct": 0,
+            "n": 261
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 322,
+            "n": 322
+          },
+          "control": {
+            "correct": 0,
+            "n": 322
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 30,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 62,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 62,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999844263083091,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 17,
+      "depth": 5,
+      "base_weight_sha256": "99a0d93b08f8d8cc6a2de87458acb3afab28a513bfed269b3caf1669809fcd48",
+      "dataset_sha256": "44dea10436174510f74d6989be24f671369cb9cd00ba28a0aaa4607dd86f1fe2",
+      "raw_sha256": "440afde5d7f812d874fbfb75abd864204ad1d7b4c8018cf67f8844babe574b4b",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 88,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 235,
+            "n": 235
+          },
+          "control": {
+            "correct": 0,
+            "n": 235
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 296,
+            "n": 296
+          },
+          "control": {
+            "correct": 0,
+            "n": 296
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 26,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 57,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 64,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 88,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9993233198190121,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 29,
+      "depth": 5,
+      "base_weight_sha256": "1e25602cc3ccb8aebd1c02d75fde873708c898ae0f4cabfa010cc1c638eb802f",
+      "dataset_sha256": "299c0444f8af0fdf46e2f790a26ee5b04eb0a6d18f7f2961bc0713801fbc4af5",
+      "raw_sha256": "7a9a7ae60952c4c6fa44604626d3584206754779d5ce744b5086445418462dbf",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 89,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 226,
+            "n": 226
+          },
+          "control": {
+            "correct": 0,
+            "n": 226
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 295,
+            "n": 295
+          },
+          "control": {
+            "correct": 0,
+            "n": 295
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 29,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 63,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 65,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 89,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999846631071421,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 43,
+      "depth": 5,
+      "base_weight_sha256": "02be6b4a1029f9e764b2c48f0c702a5fbe2de91cbc811d8a624cce29ec041a76",
+      "dataset_sha256": "edf1765dd1124195f24c68b2a24296c8f2b8b847bc42625f64807ec977b7a02e",
+      "raw_sha256": "434f67011eac0bc2bb2a966e9babffdec8b6bda13ca96840b7296812ee1e6200",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 97,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 228,
+            "n": 228
+          },
+          "control": {
+            "correct": 0,
+            "n": 228
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 287,
+            "n": 287
+          },
+          "control": {
+            "correct": 0,
+            "n": 287
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 35,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 69,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 68,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 97,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999839298346753,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 17,
+      "depth": 6,
+      "base_weight_sha256": "99a0d93b08f8d8cc6a2de87458acb3afab28a513bfed269b3caf1669809fcd48",
+      "dataset_sha256": "d4a1bdf74d7ce532ee52e07fe6bb029a468caf7f95c325e2d594a5df3a142272",
+      "raw_sha256": "cfe46a6abee81b368dbca5009336e5e816f9f0e46243f8084bfa1dd22e833487",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 67,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 190,
+            "n": 190
+          },
+          "control": {
+            "correct": 0,
+            "n": 190
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 317,
+            "n": 317
+          },
+          "control": {
+            "correct": 0,
+            "n": 317
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 34,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 66,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 61,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 103,
+            "n": 384
+          }
+        },
+        {
+          "visit": 6,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 67,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9993352410226688,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 29,
+      "depth": 6,
+      "base_weight_sha256": "1e25602cc3ccb8aebd1c02d75fde873708c898ae0f4cabfa010cc1c638eb802f",
+      "dataset_sha256": "66a1b24f87d679d143f1686189dbafeb6e48e0512c5221e186e2faef4d3229e8",
+      "raw_sha256": "f7acdd787ed88959c50a796658529ce923768ea1210023a81a65364995bafd93",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 69,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 193,
+            "n": 193
+          },
+          "control": {
+            "correct": 0,
+            "n": 193
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 315,
+            "n": 315
+          },
+          "control": {
+            "correct": 0,
+            "n": 315
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 38,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 75,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 69,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 99,
+            "n": 384
+          }
+        },
+        {
+          "visit": 6,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 69,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999844584529315,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 43,
+      "depth": 6,
+      "base_weight_sha256": "02be6b4a1029f9e764b2c48f0c702a5fbe2de91cbc811d8a624cce29ec041a76",
+      "dataset_sha256": "44db170928ee270cf778008e8da12dede7bfcd4e0d2c4162afffba2a64b453d2",
+      "raw_sha256": "b170d784ac4d9a80c26b09842bbd468106443e0167ea33cef718d917de967466",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 69,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 197,
+            "n": 197
+          },
+          "control": {
+            "correct": 0,
+            "n": 197
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 315,
+            "n": 315
+          },
+          "control": {
+            "correct": 0,
+            "n": 315
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 32,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 63,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 58,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 96,
+            "n": 384
+          }
+        },
+        {
+          "visit": 6,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 69,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999844764706296,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 17,
+      "depth": 7,
+      "base_weight_sha256": "99a0d93b08f8d8cc6a2de87458acb3afab28a513bfed269b3caf1669809fcd48",
+      "dataset_sha256": "17de83b00f527a4e537e966c557aecbbff8f1a3b945e441283ae59359ba21b82",
+      "raw_sha256": "ed137af272452cc8ab69e80dbb072a955349516ed6204ad7fb82c2ac491746a2",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 131,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 155,
+            "n": 155
+          },
+          "control": {
+            "correct": 0,
+            "n": 155
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 253,
+            "n": 253
+          },
+          "control": {
+            "correct": 0,
+            "n": 253
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 44,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 72,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 73,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 89,
+            "n": 384
+          }
+        },
+        {
+          "visit": 6,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 82,
+            "n": 384
+          }
+        },
+        {
+          "visit": 7,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 131,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9993396742907112,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 29,
+      "depth": 7,
+      "base_weight_sha256": "1e25602cc3ccb8aebd1c02d75fde873708c898ae0f4cabfa010cc1c638eb802f",
+      "dataset_sha256": "54e81031f301deba046e22b5665d7881667d4a82611a583019bdc0eed437cfbd",
+      "raw_sha256": "287e75b60d5da161cfc4c4a42573fde8fb81e51b9d5977fcbe21668d4cf1623d",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 122,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 178,
+            "n": 178
+          },
+          "control": {
+            "correct": 0,
+            "n": 178
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 262,
+            "n": 262
+          },
+          "control": {
+            "correct": 0,
+            "n": 262
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 40,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 73,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 69,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 104,
+            "n": 384
+          }
+        },
+        {
+          "visit": 6,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 61,
+            "n": 384
+          }
+        },
+        {
+          "visit": 7,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 122,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999850727540275,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    },
+    {
+      "seed": 43,
+      "depth": 7,
+      "base_weight_sha256": "02be6b4a1029f9e764b2c48f0c702a5fbe2de91cbc811d8a624cce29ec041a76",
+      "dataset_sha256": "731130d4560b64394531ba1d4790b7b955dd5bdf1dd72574fbf96d73a3978f09",
+      "raw_sha256": "ea547003ea0adb25c51607ed8b00c62ed5ee065cd80b22cf438c9071c910be52",
+      "first": {
+        "correct": 384,
+        "n": 384
+      },
+      "metrics": {
+        "all": {
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 141,
+            "n": 384
+          }
+        },
+        "no_revisit": {
+          "candidate": {
+            "correct": 167,
+            "n": 167
+          },
+          "control": {
+            "correct": 0,
+            "n": 167
+          }
+        },
+        "endpoint_differs_first": {
+          "candidate": {
+            "correct": 243,
+            "n": 243
+          },
+          "control": {
+            "correct": 0,
+            "n": 243
+          }
+        }
+      },
+      "per_visit": [
+        {
+          "visit": 1,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 384,
+            "n": 384
+          }
+        },
+        {
+          "visit": 2,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 35,
+            "n": 384
+          }
+        },
+        {
+          "visit": 3,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 71,
+            "n": 384
+          }
+        },
+        {
+          "visit": 4,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 65,
+            "n": 384
+          }
+        },
+        {
+          "visit": 5,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 104,
+            "n": 384
+          }
+        },
+        {
+          "visit": 6,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 59,
+            "n": 384
+          }
+        },
+        {
+          "visit": 7,
+          "candidate": {
+            "correct": 384,
+            "n": 384
+          },
+          "control": {
+            "correct": 141,
+            "n": 384
+          }
+        }
+      ],
+      "mean_gold_probability": 0.9999847591721974,
+      "checks": {
+        "bitwise_T1": true,
+        "repeated_control_exact": true,
+        "first90": true,
+        "final90": true,
+        "gain2pp": true,
+        "no_revisit90": true
+      },
+      "passes": true
+    }
+  ],
+  "first_failure_depth": null,
+  "qualified": true,
+  "total_unique_families": 34176,
+  "seconds": 0.9326895920003153,
+  "heldout": false,
+  "official_comparison": false
+}

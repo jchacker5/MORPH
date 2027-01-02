@@ -61,3 +61,7 @@ After the original LM fits and prototypes finish, run `python lm/summarize.py` a
 The development loop follows the validation metric, fixed training-time and keep/discard procedure in [Karpathy's pinned autoresearch program](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md). The upstream CUDA nanochat trainer was replaced by the MORPH MLX decoder, corpus and frozen scorer. The four discovery fits used 30 seconds each. A separate capstone used the original five-minute duration. Current confirmation commands intentionally reuse the selected configuration. To reproduce discovery itself, begin with a fresh search output folder in a disposable copy, then run `lm/trial.py` using the four archived `.plan.json` hypotheses and configuration edits in order. Wall-time trials reproduce a procedure, and need not finish the same number of updates.
 
 The language training corpus is pinned by commit and SHA-256. The external Sonnets test is drawn from a pinned edition of Project Gutenberg ebook 1041. See the [third-party source notices](THIRD_PARTY.md) for both editions.
+
+See the [versioned looped-model research backlog](docs/research_backlog_v1.md) and [experiment registry](docs/research_backlog_v1.json) for proposed follow-ups, reported negative results and official benchmark coverage limits.
+
+See the [research report and primary-source bibliography](docs/research_report_2027_01_02.md) for detailed lessons, actual evidence and CPU-feasible proposed experiments.

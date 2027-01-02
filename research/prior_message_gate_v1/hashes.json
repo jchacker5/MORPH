@@ -1,0 +1,11 @@
+{
+  "sha256": {
+    "README.md": "074d8ea832600caea039f168636ea3770830fc3ee6b5bc978892fa98289e5ae8",
+    "experiment.py": "7da4d1b1a3aaee8eabd230af8556195369ac497d4dfc06bb2bdf56783b7adc3d",
+    "gated_message.py": "13d77e5f31ab000d424aa4e0650068e120766ce570e260e0e7ddad69a8e069bb",
+    "protocol.json": "6e3b40753b342d4e3f65146844b88dfe9e315f9ea3ce7a9714c72512f12a3691",
+    "result.json": "6f06b87bcd57c18d9324c640f024a758817989074166043ef88364feb847263b"
+  },
+  "historical_experiment_runner_sha256": "56f1776a89a06a939c94cc57f15e2e713a26a38190e07c76c3daf460e5f9255a",
+  "verification": "source syntax and stored result independently checked, new CLI full run not repeated"
+}
