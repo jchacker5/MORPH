@@ -29,6 +29,12 @@ Per seed 17/29/43: 2,048 training tasks, 512 validation tasks and 512 distinct h
 
 Both ranks passed their narrow preregistered gates, with one-hop accuracy 768/768 and bitwise T1 parity; the whole NumPy run took 0.352 seconds on one CPU environment. The rank-4 and rank-8 candidate scores are 768/768 exact endpoint correctness counts, not language-model benchmark percentages or proof of adaptive depth. Estimated dense multiplication counts match within each rank (T1 256 MAC, T2 additional 384 or 512 MAC); no inference energy or real latency improvement measured. **Do not promote as a MORPH checkpoint.** Run the exact source only in a new disposable directory copied with the protocol; it writes result.json to the current directory, so never execute in the retained results directory.
 
+### Learned serial-message follow-up (rejected, reported receipt)
+
+A subsequent learned attention experiment used true/decoy relation tokens rather than an engineered next-node oracle. The experiment owner reported three paired seeds, 1,152 two-hop validation cases per rank, T1 100/1,152 (8.68%), candidate T2 128/1,152 (11.11%, rank 4) and 138/1,152 (11.98%, rank 8), versus input-only controls 90/1,152 and 103/1,152. Both ranks passed zero of three complete per-seed gates, with one-hop regressions in two seeds. Held-out and OOD sets were not generated or scored. The original cloud worker restarted before its raw artifacts were recovered; see the [reported negative result and original reported digests](../research/learned_serial_v1/REPORTED_RESULT.md), not an independently archived exact receipt. No checkpoint is promoted.
+
+Next priority: qualify learned one-hop attention on fresh task families first, before another recurrence experiment; retain a matched input-only control, preserve one-hop accuracy and require every seed to pass before opening untouched holdout. Do not tune repeatedly on these already observed validation results.
+
 ## Ten practical lessons and CPU-first experiments
 
 All tests in this section are proposals, not executed outcomes. A CPU time cap is a scheduling ceiling, not a speed claim. Use a single controlled training worker per experiment, fixed updates and seeds, and only evaluate sealed holdout once. Stop on invalid data, leakage, parity failure or resource pressure.

@@ -74,3 +74,5 @@ source claims into measured MORPH scores, and do not add weights, private
 data or API calls to this ledger. No changes to existing training defaults.
 
 For expanded primary-source context and the separate engineered graph-message sanity check, see the [research report](research_report_2027_01_02.md). The sanity check does not change the rejected gate disposition.
+
+A subsequent genuine learned-attention serial pilot was also rejected (0/3 full per-seed gates for either rank; no held-out/OOD result). See the [reported result and unrecovered artifact digests](../research/learned_serial_v1/REPORTED_RESULT.md). This is a reported measurement, not raw evidence validated after the worker refresh. The next proposed action is to qualify first-pass one-hop accuracy on fresh tasks before testing recurrence.

@@ -165,11 +165,12 @@
   },
   "next_gate_hypothesis": {
     "status": "proposed",
-    "hypothesis": "zero-initialized low-rank prior-message transform on fresh serial-reasoning tasks",
+    "hypothesis": "qualify learned one-hop attention on fresh task-family partitions before recurrence",
     "requirements": [
-      "same rank and trainable parameter count as input-only control",
-      "fresh preregistered graph/task families and paired seeds",
-      "preserve T1, beat matched control, independent holdout confirmation"
+      "no graph oracle",
+      "predeclare first-pass accuracy and retention threshold",
+      "freeze qualified one-hop backbone and match recurrent/input-only adapter budgets",
+      "paired seeds; all validation gates before independent heldout"
     ]
   },
   "research_report": "docs/research_report_2027_01_02.md",
@@ -194,5 +195,49 @@
     ],
     "heldout_two_hop_denominator_per_rank": 768,
     "limitation": "supplied graph oracle executes the exact transition before learned readout; no learned Transformer, no MORPH checkpoint or adaptive-depth claim"
+  },
+  "learned_serial_followup": {
+    "status": "reported_rejected_raw_artifact_unavailable",
+    "report": "research/learned_serial_v1/REPORTED_RESULT.md",
+    "reported_hashes": {
+      "protocol": "4ba3e2496b90084591f12c2a25a91a06e6cb9f4ff08e7015cfa9179a14ddba84",
+      "source": "c6f2acab1bbe81cab5b344de77ac0ceaae9820aa4b7bd9f6335f15b1088653f5",
+      "result": "e39e8a502be5b4588d87de60d751acc39f3211993b52963608c9c403aeff5fe1"
+    },
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "reported_two_hop_validation": {
+      "denominator_per_rank": 1152,
+      "t1": 100,
+      "rank4": {
+        "candidate": 128,
+        "control": 90,
+        "qualified_seeds": 0
+      },
+      "rank8": {
+        "candidate": 138,
+        "control": 103,
+        "qualified_seeds": 0
+      }
+    },
+    "reported_one_hop_validation": {
+      "denominator_per_rank": 1152,
+      "t1": 827,
+      "rank4": {
+        "candidate": 812,
+        "control": 866
+      },
+      "rank8": {
+        "candidate": 796,
+        "control": 861
+      }
+    },
+    "heldout_generated": false,
+    "ood_generated": false,
+    "raw_receipt_recovered": false,
+    "disposition": "reject_do_not_promote"
   }
 }
