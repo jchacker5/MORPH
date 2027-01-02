@@ -72,3 +72,5 @@ denominators, harness version, device, memory/time/compute, and comparison
 conditions. Report negative results and uncertainty. Never convert reported
 source claims into measured MORPH scores, and do not add weights, private
 data or API calls to this ledger. No changes to existing training defaults.
+
+For expanded primary-source context and the separate engineered graph-message sanity check, see the [research report](research_report_2027_01_02.md). The sanity check does not change the rejected gate disposition.

@@ -171,5 +171,28 @@
       "fresh preregistered graph/task families and paired seeds",
       "preserve T1, beat matched control, independent holdout confirmation"
     ]
+  },
+  "research_report": "docs/research_report_2027_01_02.md",
+  "engineered_sanity_check": {
+    "status": "bounded_mechanistic_pass_not_model_promotion",
+    "result": "research/serial_message_sanity_v1/result.json",
+    "sha256": "ea8cf37d976af04f725c15378d24ffd03b7d5a3cd142652e00f1a8da18ba19f9",
+    "protocol": "research/serial_message_sanity_v1/protocol.md",
+    "source": "research/serial_message_sanity_v1/run.py",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "rank": [
+      4,
+      8
+    ],
+    "heldout_two_hop_correct": [
+      768,
+      768
+    ],
+    "heldout_two_hop_denominator_per_rank": 768,
+    "limitation": "supplied graph oracle executes the exact transition before learned readout; no learned Transformer, no MORPH checkpoint or adaptive-depth claim"
   }
 }

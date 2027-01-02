@@ -63,3 +63,5 @@ The development loop follows the validation metric, fixed training-time and keep
 The language training corpus is pinned by commit and SHA-256. The external Sonnets test is drawn from a pinned edition of Project Gutenberg ebook 1041. See the [third-party source notices](THIRD_PARTY.md) for both editions.
 
 See the [versioned looped-model research backlog](docs/research_backlog_v1.md) and [experiment registry](docs/research_backlog_v1.json) for proposed follow-ups, reported negative results and official benchmark coverage limits.
+
+See the [research report and primary-source bibliography](docs/research_report_2027_01_02.md) for detailed lessons, actual evidence and CPU-feasible proposed experiments.
